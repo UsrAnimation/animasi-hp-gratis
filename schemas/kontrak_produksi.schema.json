@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/UsrAnimation/animasi-hp-gratis/blob/main/schemas/kontrak_produksi.schema.json",
+  "title": "Kontrak Data Produksi Video",
+  "description": "Aturan susunan data untuk satu video animasi kisah nyata.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versi_kontrak",
+    "id_proyek",
+    "judul",
+    "bahasa",
+    "durasi_detik",
+    "fps",
+    "resolusi",
+    "ringkasan",
+    "sumber",
+    "narasi",
+    "adegan",
+    "audio",
+    "keluaran"
+  ],
+  "properties": {
+    "versi_kontrak": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "id_proyek": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "judul": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bahasa": {
+      "type": "string",
+      "minLength": 2
+    },
+    "durasi_detik": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 60
+    },
+    "fps": {
+      "type": "integer",
+      "const": 24
+    },
+    "resolusi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lebar",
+        "tinggi"
+      ],
+      "properties": {
+        "lebar": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1280
+        },
+        "tinggi": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 720
+        }
+      }
+    },
+    "ringkasan": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sumber": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "judul",
+          "penerbit"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "judul": {
+            "type": "string",
+            "minLength": 1
+          },
+          "penerbit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "alamat": {
+            "type": "string"
+          },
+          "tanggal_akses": {
+            "type": "string",
+            "format": "date"
+          },
+          "catatan": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "narasi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "mulai_detik",
+          "durasi_detik",
+          "teks",
+          "id_adegan",
+          "id_sumber"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mulai_detik": {
+            "type": "number",
+            "minimum": 0
+          },
+          "durasi_detik": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "teks": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id_adegan": {
+            "type": "string",
+            "minLength": 1
+          },
+          "id_sumber": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "adegan": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "mulai_detik",
+          "durasi_detik",
+          "deskripsi_visual",
+          "kamera",
+          "gerakan",
+          "tokoh",
+          "benda"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mulai_detik": {
+            "type": "number",
+            "minimum": 0
+          },
+          "durasi_detik": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "deskripsi_visual": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kamera": {
+            "type": "string"
+          },
+          "gerakan": {
+            "type": "string"
+          },
+          "tokoh": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "benda": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "musik",
+        "efek_suara"
+      ],
+      "properties": {
+        "musik": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/audioItem"
+          }
+        },
+        "efek_suara": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/audioItem"
+          }
+        }
+      }
+    },
+    "keluaran": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nama_berkas",
+        "format"
+      ],
+      "properties": {
+        "nama_berkas": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "mp4"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "audioItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "deskripsi",
+        "mulai_detik",
+        "durasi_detik"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deskripsi": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mulai_detik": {
+          "type": "number",
+          "minimum": 0
+        },
+        "durasi_detik": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "berkas_sumber": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
