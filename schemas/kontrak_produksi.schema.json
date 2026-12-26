@@ -40,8 +40,7 @@
     },
     "durasi_detik": {
       "type": "number",
-      "exclusiveMinimum": 0,
-      "maximum": 60
+      "exclusiveMinimum": 0
     },
     "fps": {
       "type": "integer",
